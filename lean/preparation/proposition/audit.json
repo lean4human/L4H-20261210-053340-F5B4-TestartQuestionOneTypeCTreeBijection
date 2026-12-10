@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair a = b = 1 gives n = 1. The notation [0] covers the empty prefix at b = 1.",
+      "clause": "parameters-and-carriers",
+      "conclusion": "At each admitted size two functions are supplied on the full carriers, with class restrictions in the last four conjuncts.",
+      "definitions": "The tree has labels zero through n. Positive permutation positions and values are indexed by Fin n through the shift i.val + 1.",
+      "dependencies": "The Lean target starts with import Mathlib and uses its natural-number arithmetic, finite indices, dependent functions and permutations.",
+      "hypotheses": "The premises 1 ≤ a and 1 ≤ b make n = a + b − 1 positive and make natural subtraction agree with the manuscript arithmetic.",
+      "nonvacuity": "The smallest pair admits the edge from zero to one and the unique permutation of its singleton positive label.",
+      "quantifiers": "The outer binders range over all pairs of natural numbers, and both positivity premises precede the existential map binders.",
+      "scope_and_credit": "Testart Section 6 gives the positive-parameter tree families. The parent-function carrier and the shifted permutation indices implement their mathematical domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 1 only the root is internal, giving the star. At b = 1 the largest label is the unique leaf, giving the increasing chain.",
+      "clause": "tree-class",
+      "conclusion": "The parent relation gives a non-plane rooted increasing tree with internal labels zero through a − 1 and leaves a through n.",
+      "definitions": "The parent of label i.val + 1 belongs to Fin (i.val + 1), so successive parents decrease to zero. Internal means occurring as a parent.",
+      "dependencies": "Fin imposes the bound on every parent and IsTreeClass uses Internal on the full vertex set, including the root.",
+      "hypotheses": "Labels are distinct and each positive child has a strictly smaller parent. The class equivalence tests both directions of the internal-label criterion.",
+      "nonvacuity": "For any admissible pair, use a chain on zero through a − 1 and give each label a through n the parent a − 1.",
+      "quantifiers": "Each positive child index has one parent, and the internal-label criterion is quantified over every vertex of Fin (n + 1).",
+      "scope_and_credit": "Testart Section 6, pages 14 and 16, specifies the two consecutive label sets. The parent relations encode the non-plane structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When b = 1 the prefix is empty. Position n is always outside the prefix, as b ≤ n for every positive a.",
+      "clause": "permutation-class",
+      "conclusion": "Exactly the first b − 1 positions have values strictly greater than their positions.",
+      "definitions": "The strict comparison i < s i is preserved by the shift by one, and i.val + 1 < b specifies the one-based prefix [b−1].",
+      "dependencies": "The Lean class test uses Fin order. The published enumeration supplies the type-C count for the resulting permutation family.",
+      "hypotheses": "The permutation is a bijection of all positive indices. The prefix criterion permits fixed points outside that prefix.",
+      "nonvacuity": "Cycling the first b positions and fixing every larger position gives a member of the class, with the identity at b = 1.",
+      "quantifiers": "The equivalence in IsPermClass is required at each element of Fin n and therefore at each one-based position in [N].",
+      "scope_and_credit": "Bényi and Hajnal Theorem 12(ii), with parameters n = a and k = b − 1, supplies the count as a literature attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 only the final-position branch occurs, and its value is one for the unique permutation.",
+      "clause": "dual",
+      "conclusion": "The two conjuncts inside Dual give precisely the two manuscript formula branches under the shift of indices and values.",
+      "definitions": "The reflection sends a one-based position i below n to n − i and fixes n. The value is complemented by subtracting from n + 1.",
+      "dependencies": "Dual uses Fin and natural subtraction. All shifted permutation values are at most n, so complementation has no truncation.",
+      "hypotheses": "The finitely indexed permutations have values in 1 through n in manuscript notation. For 1 ≤ i < n the reflected position is in 1 through n − 1.",
+      "nonvacuity": "Position reflection and value complementation are permutations of their respective finite carriers, so the formula is defined everywhere.",
+      "quantifiers": "For an input and output permutation at size n the relation supplies a reflection function and specifies the index and the output value at every position.",
+      "scope_and_credit": "This is the dual operation used in both directions of the TrureTuring fixed-map answer to Testart Question 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A component with one vertex gives a singleton cycle. A leaf has an empty child list and its preorder consists of its own label.",
+      "clause": "forward-specification",
+      "conclusion": "The forward output is the dual of the permutation that follows each preorder word once and returns from its last letter to its first.",
+      "definitions": "Child incidence is exact, child lists strictly decrease, and preorder is root-first. The words of the components after deleting zero are read as directed cycles.",
+      "dependencies": "ForwardSpec combines children membership, strict pairwise order, preorder unfolding, CycleWords on the children of zero, and Dual.",
+      "hypotheses": "The input is an increasing parent function on the indicated labels. The only parameter premises for this specification are the outer positivity bounds.",
+      "nonvacuity": "Child labels strictly increase down branches, so the recursive traversal follows finite subtrees and visits every positive label once.",
+      "quantifiers": "The first conjunct applies to every increasing parent function at size n and specifies the child lists, preorder lists and intermediate permutation.",
+      "scope_and_credit": "The first conjunct of TestartTraversal.result certifies this construction. Testart poses the underlying tree-side question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix for the first letter gives parent zero, including the single letter of a singleton cycle.",
+      "clause": "reverse-specification",
+      "conclusion": "Each cycle minimum gets parent zero. Each later letter gets the rightmost preceding smaller letter in its own cycle, recorded as a parent value.",
+      "definitions": "ReverseSpec applies Dual first. CycleWords partitions the positive labels into directed cycles starting at their minima, and takeWhile selects the prefix before a label.",
+      "dependencies": "ReverseSpec uses Dual, CycleWords, takeWhile on distinct labels and the RightmostSmaller relation. The tree carrier encodes only parents.",
+      "hypotheses": "For a noninitial letter the first letter of its directed cycle is strictly smaller and lies earlier in that same word.",
+      "nonvacuity": "Every cycle has a minimum and the permutation gives its direction. Every later letter has an available smaller predecessor in that word.",
+      "quantifiers": "The second conjunct applies to every permutation at size n and requires the parent rule for each positive label in each resulting cycle word.",
+      "scope_and_credit": "The second conjunct of TestartTraversal.result certifies the fixed reconstruction. Testart Section 6 contains the earlier IP to tree correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For b = 1 the target prefix is empty. For a = 1 every position strictly below n is required to be a strict excedance.",
+      "clause": "forward-landing",
+      "conclusion": "The image of a source tree lies in the prescribed permutation class, as required for the displayed forward arrow.",
+      "definitions": "IsTreeClass prescribes the internal labels and IsPermClass requires exactly the strict-excedance prefix for the forward output.",
+      "dependencies": "The premise and conclusion use the same size. The function F is the witness governed by ForwardSpec in the first conjunct.",
+      "hypotheses": "This landing assumes the input tree is in IsTreeClass a, in addition to the ambient bounds on a and b.",
+      "nonvacuity": "The chain on internal labels with all leaves attached to its last vertex gives a source tree for every admitted pair.",
+      "quantifiers": "For each admitted pair the forward landing is required for every member of the prescribed tree class.",
+      "scope_and_credit": "The third conjunct of the fixed upstream result supplies the forward landing for the chosen tree-to-permutation answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When b = 1 the identity is an input. When a = 1 the conclusion gives the star with every positive vertex attached to zero.",
+      "clause": "reverse-landing",
+      "conclusion": "The reconstructed parent function belongs to the indicated tree class and therefore has the specified internal and leaf labels.",
+      "definitions": "The premise selects the same strict-excedance prefix. The output is tested for exactly the internal labels below a.",
+      "dependencies": "The premise and conclusion use the same size. The function H is the witness governed by ReverseSpec in the second conjunct.",
+      "hypotheses": "This landing assumes the input permutation is in IsPermClass b, in addition to the ambient bounds on a and b.",
+      "nonvacuity": "Cycling the first b positions and fixing every larger position gives an input for every admissible size.",
+      "quantifiers": "For each admitted pair the reverse landing is required for every member of the prescribed permutation class.",
+      "scope_and_credit": "The fourth conjunct of the fixed upstream result gives the reverse landing for the chosen tree-to-permutation answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equality includes the star, the chain and the size-one tree with the same parent-function equality in each case.",
+      "clause": "tree-inverse",
+      "conclusion": "Applying H to F(t) returns the starting tree, so all positive labels have their original parents.",
+      "definitions": "The forward map takes the dual of the component cycles and the reverse map reconstructs the tree. Equality compares full parent functions.",
+      "dependencies": "The two functions are the same existential witnesses used for the two operational specifications and landings.",
+      "hypotheses": "The initial tree belongs to IsTreeClass a. Its forward image belongs to the prescribed permutation class by the forward landing.",
+      "nonvacuity": "A chain on the internal labels with all leaves at its last vertex is a member of the restricted class for every pair.",
+      "quantifiers": "For every positive a and b the identity holds for every tree in the indicated tree class.",
+      "scope_and_credit": "The fifth conjunct of TestartTraversal.result gives the identity on native trees. The adapter transports it through treeEquivCode.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When b = 1 the identity permutation is included. At n = 1 the only position and value are both one in manuscript numbering.",
+      "clause": "permutation-inverse",
+      "conclusion": "Applying F to H of the input returns the same equivalence of Fin n, with the same value at every position.",
+      "definitions": "The composition first reconstructs the parent function and then takes the dual of the permutation given by its directed component cycles.",
+      "dependencies": "The same F and H serve in all six conjuncts. Both landings supply the restrictions used in the displayed bijection.",
+      "hypotheses": "The initial permutation satisfies IsPermClass b. The reverse landing places its reconstructed tree in the prescribed tree class.",
+      "nonvacuity": "The cycle on positions one through b, extended by fixed points, provides an input for every admissible pair.",
+      "quantifiers": "For every positive a and b the identity holds for every permutation in the indicated permutation class.",
+      "scope_and_credit": "The sixth conjunct of TestartTraversal.result provides this identity for the tree-side bijection attributed to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88b21e409a90c28879cfec3f14d0acffa9d0a645859f9c949f80504f5015aa95",
+  "repository": "lean4human/L4H-20261210-053340-F5B4-TestartQuestionOneTypeCTreeBijection",
+  "reviewer_operation": "site-review-Aul_J4AWVZh9s0edK0CrcBQgZCuDIikshbfpEDdXgIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement quantifies over all positive pairs and defines the full carriers, the prescribed classes, the two branches of the dual, the two operations and their four restricted laws. The clauses account for these requirements against the Lean definitions and conjuncts. Testart Section 6 fixes the tree family and Section 7 Question 1 permits the tree option. The permutation count is attributed to Bényi and Hajnal Theorem 12(ii), and the fixed-map construction and its certification are attributed to TrureTuring.",
+  "source_digest": "026be88fe7ee075a17f0b5c0c71a83b0e1d5de6d3006ac2b416db222d2a4bd26",
+  "target_id": "proposition"
+}
