@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053340-F5B4-TestartQuestionOneTypeCTreeBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $a,b$, put $N=a+b-1$ and write $[m]=\\{1,\\ldots,m\\}$, with $[0]=\\varnothing$. Let $\\mathcal T_{a,b}$ be the set of non-plane rooted increasing trees on the distinct labels $0,\\ldots,N$. The root is $0$, each parent has a smaller label than its child, the internal labels are exactly $0,\\ldots,a-1$, and the leaf labels are exactly $a,\\ldots,N$. Let $\\mathcal P_{a,b}$ be the set of permutations $\\pi$ of $[N]$ with strict excedance set $\\{i\\in[N]:i<\\pi(i)\\}=[b-1]$. Fixed points are allowed. Bényi and Hajnal’s Theorem 12(ii) counts this permutation family by the type-C poly-Bernoulli number $C_{a,b-1}$.\n\nFor a permutation $\\sigma$ of $[N]$, define\n$$\n(D_N\\sigma)(i)=\n\\begin{cases}\nN+1-\\sigma(N-i),&1\\le i<N,\\\\\nN+1-\\sigma(N),&i=N.\n\\end{cases}\n$$\n\nDefine $F$ on increasing trees on these labels by deleting $0$, then traversing each component in root-first depth-first order, visiting the children of each vertex in decreasing order of their labels. Each component word gives a directed cycle that sends each letter to the next and the last back to the first. Let $\\sigma$ be the permutation given by those cycles and set $F(t)=D_N\\sigma$.\n\nDefine $H$ on permutations of $[N]$ by applying $D_N$, then writing each resulting directed cycle starting at its minimum and following the permutation. Restore the root $0$, attach each cycle minimum to it, and give each later letter as parent the rightmost earlier letter in the same word that is smaller than it. Keep only the resulting parent assignments. Both operations include singleton cycles.\n\nProve that for every $a,b\\ge 1$ these operations restrict to inverse bijections $F\\colon\\mathcal T_{a,b}\\to\\mathcal P_{a,b}$ and $H\\colon\\mathcal P_{a,b}\\to\\mathcal T_{a,b}$. In particular, prove both landings and the identities $H(F(t))=t$ for all $t\\in\\mathcal T_{a,b}$ and $F(H(\\pi))=\\pi$ for all $\\pi\\in\\mathcal P_{a,b}$. This gives a tree-side bijection in Testart’s Question 1.",
+          "title": "Testart’s Question 1 on a type-C poly-Bernoulli bijection from increasing trees",
+          "value": "The bijection matches the prescribed internal labels of the tree to the prescribed strict excedance positions of the permutation. Its explicit inverse recovers the parent of every positive label."
+        },
+        "zh": {
+          "statement": "设 $a,b$ 为正整数，令 $N=a+b-1$，并记 $[m]=\\{1,\\ldots,m\\}$，其中 $[0]=\\varnothing$。令 $\\mathcal T_{a,b}$ 为标号互异且恰为 $0,\\ldots,N$ 的非平面有根递增树的集合。根为 $0$，每个父节点的标号小于其子节点的标号，内部节点的标号恰为 $0,\\ldots,a-1$，叶节点的标号恰为 $a,\\ldots,N$。令 $\\mathcal P_{a,b}$ 为 $[N]$ 上严格超越位置集合 $\\{i\\in[N]:i<\\pi(i)\\}$ 恰为 $[b-1]$ 的排列 $\\pi$ 的集合。允许不动点。Bényi 与 Hajnal 的定理 12(ii) 表明，这类排列由 C 型多重伯努利数 $C_{a,b-1}$ 计数。\n\n对 $[N]$ 上的排列 $\\sigma$，定义\n$$\n(D_N\\sigma)(i)=\n\\begin{cases}\nN+1-\\sigma(N-i),&1\\le i<N,\\\\\nN+1-\\sigma(N),&i=N.\n\\end{cases}\n$$\n\n对上述标号上的递增树定义 $F$。删除根 $0$，对每个连通分支从其根开始作深度优先先序遍历，在每个节点处按子节点标号从大到小访问。每个分支得到一个标号序列，把相邻标号依次相连，并把末项连回首项，得到一个有向循环。记这些循环给出的排列为 $\\sigma$，令 $F(t)=D_N\\sigma$。\n\n对 $[N]$ 上的排列定义 $H$。先施加 $D_N$，再将所得每个有向循环从最小标号开始按排列方向写成序列。恢复根 $0$，将各循环的最小标号接到根上。序列中每个其余标号的父节点取为该序列中在它左侧、小于它且最靠右的标号。所得树只保留父节点关系。两种操作都包括单元素循环。\n\n证明对所有 $a,b\\ge 1$，这两个操作限制为互逆的双射 $F\\colon\\mathcal T_{a,b}\\to\\mathcal P_{a,b}$ 与 $H\\colon\\mathcal P_{a,b}\\to\\mathcal T_{a,b}$。具体地，证明两映射的像各在指定集合内，且每棵 $t\\in\\mathcal T_{a,b}$ 满足 $H(F(t))=t$，每个 $\\pi\\in\\mathcal P_{a,b}$ 满足 $F(H(\\pi))=\\pi$。这就给出了 Testart 问题 1 所求的一个递增树侧双射。",
+          "title": "Testart 问题 1：从递增树到 C 型多重伯努利排列的双射",
+          "value": "该双射把带有指定内部标号的递增树对应到带有指定严格超越位置的排列。显式逆映射恢复每个正标号节点的父节点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Testart"
+        ],
+        "locator": "§7, Question 1, printed p. 17, the tree alternative. The definition of the tree family and the existing inversion-sequence/tree correspondence are in §6, pp. 14 and 16.",
+        "path": "README.md",
+        "prior_credit": "Testart gives the inversion-sequence/tree correspondence in §6 and the tree generating function in Theorem 13. Bényi and Hajnal count the strict-excedance permutation model in Theorem 12(ii) with parameters n = a and k = b − 1. The TrureTuring project proves the traversal, cycle reconstruction, landings, and inverse identities in D5.S3.Combinatorics.PriorityLattice.TestartTraversal.result at the cited revision.",
+        "revision": "6d3244fa7dae98b7d0b1d27ac9344ee13287bdbd",
+        "sha256": "026be88fe7ee075a17f0b5c0c71a83b0e1d5de6d3006ac2b416db222d2a4bd26"
+      },
+      "state": "preparing",
+      "target_digest": "d860f9ef0da6abfc46d0b89a6ce335fe1f0a91464aeeeaa060b68ac53f08114f"
+    }
+  }
 }
