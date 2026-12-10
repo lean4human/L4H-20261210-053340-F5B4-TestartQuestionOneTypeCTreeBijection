@@ -24,6 +24,30 @@
           "value": "该双射把带有指定内部标号的递增树对应到带有指定严格超越位置的排列。显式逆映射恢复每个正标号节点的父节点。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds allow a = 1 and b = 1, with the star and chain tree families respectively. At n = 1 only the last-position dual formula applies. Singleton words give a cycle from the label to itself and a zero parent on reconstruction.",
+        "correspondence": {
+          "conclusion": "The two specified operations exist on the full carriers at each size, map the indicated classes into each other, and satisfy both inverse equalities on those classes.",
+          "correspondence": "The parent-code bounds, Internal, and IsPermClass give the manuscript classes under the label shift. ForwardSpec matches the component preorder and cycle convention, Dual gives both formula branches, and ReverseSpec matches the directed cycles and parent rule.",
+          "definitions": "The tree has labels zero through a + b − 1 with internal labels below a. The permutations of the positive labels have strict excedances exactly below b. Permutation indices are shifted by one, and each parent code specifies a child and its smaller parent.",
+          "hypotheses": "The parameters a and b are positive integers. Trees are non-plane and labels are distinct. Fixed points are allowed for the permutations.",
+          "reviewer": "site-review-Aul_J4AWVZh9s0edK0CrcBQgZCuDIikshbfpEDdXgIg",
+          "scope": "The fixed construction gives the full positive-parameter tree alternative of Question 1. The original IP to tree correspondence and the published type-C enumeration are attributed background.",
+          "source_statement": "Testart, arXiv:2602.12130v2, Section 7, Question 1, p. 17, asks for bijections from the IP or tree families of Section 6 to other type-C poly-Bernoulli models. The frozen statement specifies the tree alternative with one such model."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the relations used by all six conjuncts. Bényi and Hajnal supply the external model count. The prepared proof adapter cites the registered TrureTuring declaration.",
+        "domains": "For every positive label the tree parent function specifies one smaller parent, and repeated parent steps reach zero. A permutation is a bijection of the positive labels of the same size. The class tests impose internal labels below a and strict excedance positions below b.",
+        "evidence": {
+          "audit_sha256": "06328916ec967f097223fed8c990351cd4e3f4994b4327d4ce5fed477c7f1120",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88b21e409a90c28879cfec3f14d0acffa9d0a645859f9c949f80504f5015aa95"
+        },
+        "nonvacuity": "For any positive a and b, link the internal labels in an increasing chain and attach all leaves to its last vertex. The permutation cycling the first b labels and fixing the rest lies in the required permutation class, with the identity at b = 1.",
+        "preparer": "site-publication-6d3244fa7dae98b7d0b1d27ac9344ee13287bdbd",
+        "reviewer": "site-review-Aul_J4AWVZh9s0edK0CrcBQgZCuDIikshbfpEDdXgIg",
+        "source_sha256": "026be88fe7ee075a17f0b5c0c71a83b0e1d5de6d3006ac2b416db222d2a4bd26",
+        "target_digest": "d860f9ef0da6abfc46d0b89a6ce335fe1f0a91464aeeeaa060b68ac53f08114f"
+      },
       "source": {
         "authors": [
           "Benjamin Testart"
@@ -34,7 +58,7 @@
         "revision": "6d3244fa7dae98b7d0b1d27ac9344ee13287bdbd",
         "sha256": "026be88fe7ee075a17f0b5c0c71a83b0e1d5de6d3006ac2b416db222d2a4bd26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d860f9ef0da6abfc46d0b89a6ce335fe1f0a91464aeeeaa060b68ac53f08114f"
     }
   }
