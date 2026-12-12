@@ -65,8 +65,20 @@ theorem wishpool_solution : wishpool_target_prop := by
     obtain ⟨hChildren, hDecreasing, hDfs, hCycles, _, hDual⟩ := hForward native
     refine ⟨children n code, preorder n code, nativeEquiv n native,
       ?_, hDecreasing, hDfs, hCycles, reflectPositions n, hDual⟩
-    simpa only [testartParentValue, Option.some.injEq, code, native, e,
-      Equiv.apply_symm_apply] using hChildren
+    have hCode : code = t := e.apply_symm_apply t
+    have hParent (i : Fin n) :
+        (native.val.parent i.succ).map Fin.val = some (t i).val := by
+      calc
+        _ = some (code i).val := testartParentValue native i
+        _ = some (t i).val :=
+          congrArg (fun p : TestartTarget.Tree n => some (p i).val) hCode
+    intro r c
+    constructor
+    · intro hc
+      obtain ⟨i, hi, hp⟩ := (hChildren r c).mp hc
+      exact ⟨i, hi, Option.some.inj ((hParent i).symm.trans hp)⟩
+    · rintro ⟨i, hi, hp⟩
+      exact (hChildren r c).mpr ⟨i, hi, (hParent i).trans (congrArg some hp)⟩
   · intro s
     obtain ⟨hWords, hParents, hSmaller, _⟩ := hReverse s
     refine ⟨dual s, permutationWords (dual s), ⟨reflectPositions n, dual_formula s⟩,
